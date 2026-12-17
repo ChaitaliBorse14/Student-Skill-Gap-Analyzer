@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Analysis Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Skill<span>Gap</span> AI
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/analyze">Analyze Skills</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+    </nav>
+
+</header>
+
+
+<section class="result-section">
+
+    <div class="result-header">
+
+        <p>Hello, {{ student_name }} 👋</p>
+
+        <h1>
+            Your Skill Gap Analysis
+        </h1>
+
+        <p>
+            Target Career:
+            <strong>{{ target_job }}</strong>
+        </p>
+
+    </div>
+
+
+    <div class="score-card">
+
+        <div class="score-circle">
+
+            <span>
+                {{ match_percentage }}%
+            </span>
+
+        </div>
+
+        <div>
+
+            <h2>
+                Career Skill Match
+            </h2>
+
+            <p>
+                Your current skills match
+                {{ match_percentage }}% of the
+                required skills for {{ target_job }}.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="skills-grid">
+
+
+        <div class="skills-card matched">
+
+            <h2>
+                ✅ Skills You Have
+            </h2>
+
+            {% if matched_skills %}
+
+                {% for skill in matched_skills %}
+
+                    <div class="skill-item">
+                        {{ skill }}
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    No matching skills found.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="skills-card missing">
+
+            <h2>
+                ❌ Skills You Need
+            </h2>
+
+            {% if missing_skills %}
+
+                {% for skill in missing_skills %}
+
+                    <div class="skill-item">
+                        {{ skill }}
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>
+                    Excellent! No major skill gaps.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <div class="roadmap">
+
+        <h2>
+            📚 Recommended Learning Roadmap
+        </h2>
+
+        <p>
+            Focus on your missing skills one by one.
+            Start with the fundamentals and gradually
+            move toward advanced topics.
+        </p>
+
+        <div class="roadmap-items">
+
+            {% for skill in missing_skills %}
+
+            <div class="roadmap-item">
+
+                <span>
+                    {{ loop.index }}
+                </span>
+
+                <div>
+                    <h3>{{ skill }}</h3>
+                    <p>
+                        Learn the fundamentals and practice
+                        with small projects.
+                    </p>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <a href="/analyze" class="primary-btn">
+        Analyze Again →
+    </a>
+
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 SkillGap AI
+    </p>
+
+</footer>
+
+</body>
+
+</html>
+

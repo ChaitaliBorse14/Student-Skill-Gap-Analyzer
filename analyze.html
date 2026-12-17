@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analyze Skills - SkillGap AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Skill<span>Gap</span> AI
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/analyze">Analyze Skills</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+    </nav>
+
+</header>
+
+
+<section class="form-section">
+
+    <div class="form-container">
+
+        <div class="form-heading">
+
+            <div class="form-icon">
+                🎯
+            </div>
+
+            <h1>Analyze Your Skills</h1>
+
+            <p>
+                Enter your current skills and select your
+                target career.
+            </p>
+
+        </div>
+
+
+        <form method="POST"
+              action="/analyze">
+
+
+            <label>
+                Student Name
+            </label>
+
+            <input
+                type="text"
+                name="student_name"
+                placeholder="Enter your name"
+                required
+            >
+
+
+            <label>
+                Target Job
+            </label>
+
+            <select name="target_job" required>
+
+                <option value="">
+                    Select your target job
+                </option>
+
+                <option value="Data Scientist">
+                    Data Scientist
+                </option>
+
+                <option value="Data Analyst">
+                    Data Analyst
+                </option>
+
+                <option value="Web Developer">
+                    Web Developer
+                </option>
+
+                <option value="Python Developer">
+                    Python Developer
+                </option>
+
+                <option value="AI Engineer">
+                    AI Engineer
+                </option>
+
+            </select>
+
+
+            <label>
+                Your Current Skills
+            </label>
+
+            <textarea
+                name="skills"
+                placeholder="Example: Python, SQL, HTML, CSS"
+                required
+            ></textarea>
+
+            <small class="hint">
+                Separate multiple skills using commas.
+            </small>
+
+
+            <button type="submit"
+                    class="primary-btn analyze-btn">
+
+                🔍 Analyze Skill Gap
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 SkillGap AI | Student Skill Gap Analyzer
+    </p>
+
+</footer>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

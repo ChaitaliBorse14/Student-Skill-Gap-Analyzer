@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkillGap AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Skill<span>Gap</span> AI
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/analyze">Analyze Skills</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            🎯 Smart Career Skill Analyzer
+        </div>
+
+        <h1>
+            Discover Your
+            <span>Skill Gap</span>
+        </h1>
+
+        <p>
+            Analyze your current skills, compare them with
+            your dream job requirements and discover
+            what you should learn next.
+        </p>
+
+        <a href="/analyze" class="primary-btn">
+            Analyze My Skills →
+        </a>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="card-icon">
+            📊
+        </div>
+
+        <h3>Career Skill Analysis</h3>
+
+        <p>
+            Get a personalized view of your career
+            readiness.
+        </p>
+
+        <div class="mini-progress">
+            <div></div>
+        </div>
+
+        <small>
+            Skill Match Analysis
+        </small>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <h2>How SkillGap AI Helps You</h2>
+
+    <p class="section-text">
+        Turn your current skills into a clear learning roadmap.
+    </p>
+
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div>🔍</div>
+            <h3>Analyze Skills</h3>
+            <p>
+                Enter your current technical skills
+                and target career.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div>📊</div>
+            <h3>Find Skill Gaps</h3>
+            <p>
+                Identify the important skills
+                you are currently missing.
+            </p>
+        </div>
+
+
+        <div class="feature-card">
+            <div>🚀</div>
+            <h3>Build Your Roadmap</h3>
+            <p>
+                Discover what you should learn
+                to reach your career goal.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 SkillGap AI | Student Skill Gap Analyzer
+    </p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

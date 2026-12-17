@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        Skill<span>Gap</span> AI
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/analyze">Analyze Skills</a>
+        <a href="/history">History</a>
+        <a href="/about">About</a>
+    </nav>
+
+</header>
+
+
+<section class="history-section">
+
+    <h1>📜 Analysis History</h1>
+
+    <p>
+        Previous student skill-gap analyses
+    </p>
+
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Name</th>
+                    <th>Target Job</th>
+                    <th>Match</th>
+                    <th>Missing Skills</th>
+                    <th>Date</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>
+                        {{ record.student_name }}
+                    </td>
+
+                    <td>
+                        {{ record.target_job }}
+                    </td>
+
+                    <td>
+                        {{ record.match_percentage }}%
+                    </td>
+
+                    <td>
+                        {{ record.missing_skills }}
+                    </td>
+
+                    <td>
+                        {{ record.created_at }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 SkillGap AI
+    </p>
+
+</footer>
+
+</body>
+
+</html>
